@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pre2kaudit"
+version = "1.0.0"
+description = "Find the computer accounts that were pre-created with the 'pre-Windows 2000' box ticked and still have the lower-case computer name as their password — free domain accounts for anyone — confirm them with a single Kerberos pre-authentication each if you are allowed to, and check whether Everyone or Anonymous Logon can read the directory through Pre-Windows 2000 Compatible Access."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "BegdeBekir"}]
+keywords = ["pentest", "security", "network", "active-directory", "pre2k", "computer-accounts", "passwd-notreqd", "kerberos", "anonymous-ldap"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "Topic :: Security",
+    "Topic :: System :: Networking",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://github.com/BegdeBekir/Pre2kAudit"
+Issues = "https://github.com/BegdeBekir/Pre2kAudit/issues"
+
+[project.scripts]
+pre2kaudit = "pre2kaudit.cli:main"
+
+[tool.setuptools]
+packages = ["pre2kaudit"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
