@@ -4,6 +4,10 @@
 
 **Find the computer accounts that were pre-created with the "pre-Windows 2000" box ticked and still have the lower-case computer name as their password — free domain accounts for anyone — confirm them with a single Kerberos pre-authentication each if you are allowed to, and check whether Everyone or Anonymous Logon can read the directory through Pre-Windows 2000 Compatible Access.**
 
+![Pre2kAudit — a real run](docs/demo.svg)
+
+<sub>A real run, recorded for this README — where it ran is in the window title and under [Tested against](#tested-against).</sub>
+
 Verification uses RC4 pre-authentication when the KDC offers it for the account, otherwise AES with the salt the KDC
 announces, so AES-only domains are covered. --try-empty (opt-in, one logon attempt per account; a failure counts
 toward lockout) confirms PASSWD_NOTREQD users and computers that really have an empty password.
